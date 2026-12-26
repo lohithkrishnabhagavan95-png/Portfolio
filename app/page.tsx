@@ -1,48 +1,167 @@
-"use client";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import type { Variants } from "framer-motion";
-import { useState } from "react";
-import type { IconType } from "react-icons";
-import { SiArduino, SiBootstrap, SiC, SiCss, SiDocker, SiFigma, SiFastapi, SiFlask, SiGit, SiGithub, SiHtml5, SiHuggingface, SiIntel, SiJavascript, SiKeras, SiLinux, SiNodedotjs, SiNvidia, SiOpencv, SiOpenjdk, SiPostgresql, SiPostman, SiPytorch, SiPython, SiRaspberrypi, SiReact, SiRos, SiScikitlearn, SiSqlite, SiStreamlit, SiTailwindcss, SiTensorflow, SiUnity, SiWebflow, SiYolo } from "react-icons/si";
-import { FaAws, FaGithub, FaLinkedin } from "react-icons/fa";
-import { MdEmail, MdPhone } from "react-icons/md";
+import Image from "next/image";
+import akccel from "@/public/work/akccel.webp";
+import lmsAdmin from "@/public/work/akccel-lms-admin.webp";
+import lmsStudent from "@/public/work/akccel-lms-student.webp";
+import orbit from "@/public/work/orbit.webp";
+import albatross from "@/public/work/albatross.webp";
+import { achievements, clients, contact, experience, research, sites, skills, smaller, tools } from "./content";
+import { ThemeToggle } from "./theme-toggle";
 
-const skills = [
-  ["Programming Languages", "Python", "Java", "JavaScript", "C", "SQL"], ["Frontend Development", "HTML5", "CSS3", "Tailwind", "Bootstrap", "React"], ["Backend Development", "Flask", "Node.js", "REST APIs", "Streamlit"], ["AI & Machine Learning", "TensorFlow", "PyTorch", "Keras", "Scikit-learn", "Hugging Face"], ["Computer Vision", "OpenCV", "YOLO", "Transformers", "RealSense"], ["Robotics & Embedded", "Arduino", "Raspberry Pi", "ROS", "Pixhawk", "Jetson Nano"], ["Databases", "SQL", "PostgreSQL", "SQLite"], ["Cloud & DevOps", "AWS EC2", "S3", "Lambda", "Docker", "Linux"], ["Design & UI/UX", "Figma", "Adobe XD", "Canva", "Zeplin", "Webflow"], ["Development Tools", "Git", "GitHub", "Postman", "VS Code", "Unity"]
-];
-const techIcons: Record<string, IconType> = {"Python":SiPython,"Java":SiOpenjdk,"JavaScript":SiJavascript,"C":SiC,"SQL":SiPostgresql,"PostgreSQL":SiPostgresql,"HTML5":SiHtml5,"CSS3":SiCss,"Tailwind":SiTailwindcss,"Bootstrap":SiBootstrap,"React":SiReact,"Flask":SiFlask,"Node.js":SiNodedotjs,"REST APIs":SiFastapi,"Streamlit":SiStreamlit,"TensorFlow":SiTensorflow,"PyTorch":SiPytorch,"Keras":SiKeras,"Scikit-learn":SiScikitlearn,"Hugging Face":SiHuggingface,"OpenCV":SiOpencv,"YOLO":SiYolo,"Transformers":SiHuggingface,"RealSense":SiIntel,"Arduino":SiArduino,"Raspberry Pi":SiRaspberrypi,"ROS":SiRos,"Jetson Nano":SiNvidia,"SQLite":SiSqlite,"AWS EC2":FaAws,"S3":FaAws,"Lambda":FaAws,"Docker":SiDocker,"Linux":SiLinux,"Figma":SiFigma,"Webflow":SiWebflow,"Git":SiGit,"GitHub":SiGithub,"Postman":SiPostman,"Unity":SiUnity};
-const TechLogo = ({ name }: { name: string }) => { const Icon = techIcons[name]; return Icon ? <Icon className="tech-logo" style={{ width: 17, height: 17, color: "currentColor", flex: "0 0 auto" }} aria-label={`${name} logo`} /> : <span className="tech-fallback" style={{ display: "inline-grid", placeItems: "center", width: 17, height: 17, border: "1px solid currentColor", fontSize: 7, fontFamily: "monospace", flex: "0 0 auto" }} aria-label={`${name} logo`}>{name.slice(0,2)}</span>; };
-const experience = [
-  { period:"MAY 2025 — JULY 2026", role:"Software Engineering Intern", company:"ACCEL UAV Private Limited", impact:"Redesigned acceluav.com end-to-end and contributed to a standalone 2D mapping application. Also worked on a Ground Control Station application with real-time telemetry, terrain-elevation visualisation, and VTOL mission planning.", tech:"Figma · HTML/CSS/JS · MAVLink · QGroundControl" },
-  { period:"2024 — PRESENT", role:"Freelance UI/UX Designer & Web Developer", company:"Independent", impact:"Partnering with clients from discovery through production builds - portfolios, landing pages, e-commerce UIs and SaaS dashboards.", tech:"Figma · Tailwind · WordPress · Webflow" },
-  { period:"2024 — 2025", role:"Team Lead, Autonomous Aerial Robotics", company:"AIREAL / CAS, GITAM", impact:"Led a multidisciplinary team through hardware-software milestones and mentored junior team members.", tech:"ROS · Arduino · Raspberry Pi · Figma" },
-  { period:"2022 — 2023", role:"Machine Learning Intern", company:"HMI Technologies", impact:"Developed a fake-review detection system using NLP, sentiment analysis and ML classification, delivered in a Flask app.", tech:"Python · NLP · Flask · Figma" }
-];
-const projects = [
-  {id:"01", name:"Skin Disease Detection", type:"ML PRODUCT", problem:"Make image-based skin classification easier to access.", description:"An end-to-end CNN classifier for melanoma, eczema, psoriasis, ringworm, acne and more, designed as a clear, medical-grade web experience.", tech:"TensorFlow · Keras · Flask · Figma", result:"90%+ validation accuracy", visual:"skin"},
-  {id:"02", name:"ACCEL UAV Website", type:"UI/UX + WEB", problem:"Turn a complex defence-UAV offering into a focused, credible digital presence.", description:"Stakeholder research, design system, Figma prototypes and a responsive production build with polished motion and Core Web Vitals in mind.", tech:"Figma · HTML5 · CSS3 · JavaScript", result:"End-to-end redesign", visual:"grid"},
-  {id:"03", name:"Precision Landing", type:"COMPUTER VISION", problem:"Help a drone identify and correct its landing position during descent.", description:"OpenCV ArUco detection coupled to a PID visual-servoing loop, simulated in Gazebo before real-world flight testing.", tech:"OpenCV · ArUco · ROS · Gazebo", result:"Sub-10 cm landing accuracy", visual:"target"},
-  {id:"04", name:"Crowd Monitoring Drone", type:"EDGE AI", problem:"Surface crowd-density risk zones in real time.", description:"A dual-Raspberry Pi edge-computing build with custom gimbal and AI analysis pipeline. Awarded 3rd place at AI Hackathon 2025.", tech:"YOLO · Raspberry Pi · Pixhawk · Arduino", result:"3rd place / AI Hackathon", visual:"orbit"}
-];
-const achievements = ["3rd Place — AI Hackathon 2025", "Smart India Hackathon 2024 — Team Lead", "Python Full-Stack Developer", "UI/UX Design Fundamentals", "Intro to Programming", "AIREAL / CAS Leadership"];
-const rise = {hidden:{opacity:0,y:24},show:{opacity:1,y:0}};
-const education = [{period:"2023 — 2026",degree:"B.Tech. Computer Science Engineering",school:"GITAM Deemed to be University",logo:"/gitam-logo.png",alt:"GITAM University logo"},{period:"2020 — 2023",degree:"Diploma in Computer Engineering",school:"Sanketika Polytechnic College",logo:"/sanketika-logo.png",alt:"Sanketika Polytechnic College logo"}];
+const external = { target: "_blank", rel: "noreferrer" };
+const toolArt = [albatross, orbit];
 
-export default function Home(){
- const [menu,setMenu]=useState(false); const [paperTheme,setPaperTheme]=useState(true); const reduce=useReducedMotion(); const stagger: Variants={hidden:{},show:reduce?{}:{transition:{staggerChildren:.08,delayChildren:.12}}};
- return <main className={paperTheme ? "theme-paper" : ""}>
-  <style>{`@media(max-width:800px){.nav{position:absolute;height:64px;padding:0 6%}.theme-switch{margin-left:auto;margin-right:10px}.mobile-nav{position:fixed;top:58px;left:6%;right:6%;padding:20px;box-shadow:8px 8px 0 #17151f}.mobile-nav a{padding:8px 0;border-bottom:1px solid #ffffff33}.hero{min-height:760px;padding:94px 6% 34px}.hero-copy{margin:auto 0 34px}.hero-intro{font-size:15px;max-width:330px}.hero-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}.hero-actions .button{min-height:44px;display:flex;align-items:center;justify-content:space-between}.hero-actions .text{grid-column:1/-1}.section{padding:68px 6%}.section>header{align-items:center;font-size:9px}.marquee>div{gap:13px;animation-duration:40s}.marquee span{font-size:10px}.skill-grid article{min-height:0;padding:20px 14px}.skill-grid p{margin-top:24px}.skill-chip{min-height:38px!important}.timeline article{padding:28px 0;gap:12px}.timeline h2{font-size:1.65rem}.timeline .impact{font-size:14px}.education-card img{width:68px;height:68px}.case{padding:15px}.case h2{font-size:2rem}.case footer{flex-direction:column;gap:7px}.achieve-grid{gap:12px}.achieve-grid article{min-height:170px}.profile,.contact{padding:70px 6%}.profile-copy{font-size:16px}.growth{display:grid;grid-template-columns:1fr 1fr}.growth span{width:auto}.contact-links{display:grid;grid-template-columns:1fr 1fr}.contact-links a{padding:9px 0}.footer{padding-bottom:34px}.theme-paper .nav{background:#f7f1e7cc;backdrop-filter:blur(12px)}}`}</style>
-  <style>{`.theme-paper{background:#f7f1e7;color:#17151f}.theme-paper .nav{color:#17151f}.theme-paper .hero{background:radial-gradient(circle at 80% 48%,#ff7a6b80 0,transparent 28%),#f7f1e7;color:#17151f}.theme-paper .hero-orbit{border-color:#5b5be7;box-shadow:inset 0 0 0 45px #5b5be720,0 0 0 70px #ff7a6b20}.theme-paper .hero-meta,.theme-paper .hero-actions{color:#645f6b}.theme-paper .hero h1 em,.theme-paper .hero-copy>p{color:#5b5be7}.theme-paper .button{border-color:#777180}.theme-paper .button.primary{background:#5b5be7;border-color:#5b5be7;color:#f7f1e7}.theme-paper .skills{background:#f7f1e7}.theme-paper .marquee span,.theme-paper .skill-grid p span{color:#17151f}.theme-paper .skill-grid p span{background:#fff}.theme-paper .skill-grid i{background:linear-gradient(90deg,#ff7a6b var(--level),#d9d2c9 var(--level))}.theme-paper .experience{background:#17151f;color:#f7f1e7}.theme-paper .experience .tech-logo,.theme-paper .experience .tech-fallback{color:#f7f1e7}.theme-paper .profile{background:#f7f1e7;color:#17151f}.theme-paper .growth b{color:#17151f}.theme-paper .footer{background:#17151f;color:#aaa4b2}.theme-paper .contact{background:#5b5be7}.theme-paper .mobile-nav{background:#5b5be7;color:#f7f1e7}`}</style>
-  <nav className="nav"><a className="brand" href="#home">LKB<span>.</span></a><div className="navlinks">{["Home","Skills","Experience","Education","Projects","Achievements","Profile","Contact"].map(x=><a key={x} href={`#${x.toLowerCase()}`}>{x}</a>)}</div><button className="theme-switch" style={{border:"1px solid currentColor",background:"transparent",color:"inherit",padding:"8px 10px",font:"inherit",fontSize:9,textTransform:"uppercase"}} onClick={()=>setPaperTheme(!paperTheme)} aria-label="Switch website theme">{paperTheme?"Ink mode":"Paper mode"}</button><button className="menu" onClick={()=>setMenu(!menu)} aria-expanded={menu}>Menu {menu?"−":"+"}</button></nav>
-  <AnimatePresence>{menu&&<motion.div className="mobile-nav" initial={{opacity:0,y:-15}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-15}}>{["Home","Skills","Experience","Education","Projects","Achievements","Profile","Contact"].map(x=><a key={x} onClick={()=>setMenu(false)} href={`#${x.toLowerCase()}`}>{x}</a>)}</motion.div>}</AnimatePresence>
-  <section className="hero" id="home"><div className="hero-orbit"/><motion.div className="hero-meta" initial="hidden" animate="show" variants={stagger}><motion.span variants={rise}>PORTFOLIO / 2026</motion.span><motion.span variants={rise}>VISAKHAPATNAM, INDIA</motion.span></motion.div><motion.div className="hero-copy" initial="hidden" animate="show" variants={stagger}><motion.p variants={rise}>Software Engineer<br/>UI/UX & Web Designer<br/>Freelance Developer</motion.p><motion.h1 variants={rise}>DAMMU LOHITH<br/><em>KRISHNA</em><br/>BHAGAVAN.</motion.h1><motion.div variants={rise} className="hero-intro">I design and build thoughtful digital products - combining software engineering, AI/ML, and a strong eye for interfaces people genuinely enjoy using.</motion.div></motion.div><motion.div className="hero-actions" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.65}}><a className="button primary" href="#projects">View projects <b>↘</b></a><a className="button" href="/Lohith_Krishna_Bhagavan_Resume.pdf" download>Download résumé <b>↓</b></a><a className="button text" href="#contact">Contact me <b>↗</b></a></motion.div></section>
-  <section className="skills section" id="skills"><style>{`.skills{background:#201c2d}.theme-paper .skills{background:#f3eee6;color:#17151f}.skills>header{max-width:1400px;margin:auto;border-color:#4c4659}.theme-paper .skills>header{border-color:#cfc6bb;color:#655d68}.skills-intro{max-width:1400px;margin:25px auto 20px;display:flex;justify-content:space-between;align-items:end;gap:24px}.skills-intro h2{font-size:clamp(2.1rem,4.5vw,5rem);letter-spacing:-.075em;line-height:.88;margin:0}.skills-intro p{max-width:340px;margin:0;font:12px/1.55 var(--mono);color:#aaa4b2}.theme-paper .skills-intro p{color:#655d68}.skills .marquee{max-width:1400px;margin:auto;border:1px solid #4c4659;border-radius:12px;background:#17151f}.theme-paper .skills .marquee{border-color:#cfc6bb;background:#fffaf2}.skills .marquee>div{padding:13px 0}.skills .marquee span{padding:0 9px;color:#d8d3df}.theme-paper .skills .marquee span{color:#292331}.skills .skill-grid{max-width:1400px;margin:20px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border:0}.skills .skill-grid article{min-height:190px;padding:20px;border:1px solid #4c4659;border-radius:14px;background:#272238;transition:background .2s,border-color .2s,transform .2s}.skills .skill-grid article:hover{background:#302a45;border-color:#8178e9}.theme-paper .skills .skill-grid article{background:#fffaf2;border-color:#cfc6bb}.theme-paper .skills .skill-grid article:hover{background:#fff;border-color:#5b5be7}.skills .skill-grid article>div{display:flex;align-items:center;gap:12px}.skills .skill-grid article>div>span{display:grid;place-items:center;width:29px;height:29px;border-radius:8px;background:#5b5be7;color:#fff;font:9px var(--mono)}.skills .skill-grid h3{font-size:18px;line-height:1.05}.skills .skill-grid p{display:flex;flex-wrap:wrap;gap:7px;margin:29px 0 0}.skills .skill-chip{display:inline-flex!important;align-items:center!important;gap:6px!important;min-height:32px!important;padding:6px 8px!important;border:1px solid #585062!important;border-radius:7px;background:#201c2d;color:#f7f1e7!important;font:10px var(--sans)!important}.theme-paper .skills .skill-chip{border-color:#d6cec4!important;background:#f7f1e7;color:#17151f!important}.skills .skill-chip i{display:none}.skills .tech-logo{color:#ff7a6b!important;transition:transform .2s ease}.skills .skill-chip:hover .tech-logo{transform:scale(1.16) rotate(-6deg)}@media(max-width:980px){.skills .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.skills-intro{display:block}.skills-intro p{margin-top:18px}.skills .skill-grid{grid-template-columns:1fr}.skills .skill-grid article{min-height:0}.skills .marquee{border-radius:9px}}`}</style><header><span>01</span><p>TECHNOLOGY FIELD NOTES</p><small>10 DISCIPLINES / ALWAYS LEARNING</small></header><div className="skills-intro"><h2>Tools I use to turn<br/><em>ideas into products.</em></h2><p>A practical toolkit across engineering, interface design, machine learning, and connected systems.</p></div><div className="marquee" aria-label="Technology carousel"><div>{[...skills.flatMap(x=>x.slice(1)),...skills.flatMap(x=>x.slice(1))].map((skill,i)=><span key={`${skill}-${i}`}><TechLogo name={skill}/>{skill}</span>)}</div></div><div className="skill-grid">{skills.map(([group,...items],i)=><motion.article key={group} initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} whileHover={reduce?undefined:{y:-5}} viewport={{once:true}} transition={{delay:i*.035}}><div><span>0{i+1}</span><h3>{group}</h3></div><p>{items.map((item)=><span className="skill-chip" key={item}><TechLogo name={item}/><b style={{fontWeight:600}}>{item}</b></span>)}</p></motion.article>)}</div></section>
-  <section className="experience section" id="experience"><header><span>02</span><p>EXPERIENCE / IN PRACTICE</p><small>2022 — NOW</small></header><div className="timeline">{experience.map((item,i)=><motion.article key={item.role} initial={{opacity:0,x:-22}} whileInView={{opacity:1,x:0}} whileHover={reduce?undefined:{scale:1.012,x:8}} transition={{type:"spring",stiffness:280,damping:20}} viewport={{once:true}} style={{cursor:"default",transformOrigin:"center"}}><div className="timeline-mark">{String(i+1).padStart(2,"0")}</div><div className="timeline-period" style={{fontFamily:"var(--sans)",fontWeight:600,fontSize:12,letterSpacing:".025em",color:"#bdb8ff"}}>{item.period}</div><div className="timeline-main"><p>{item.company}</p><h2>{item.role}</h2><p className="impact">{item.impact}</p><small style={{fontFamily:"var(--sans)",fontWeight:600,fontSize:12,letterSpacing:".02em",color:"#bdb8ff"}}>{item.tech}</small></div></motion.article>)}</div></section>
-  <section className="education section" id="education"><style>{`.education{background:#f7f1e7;color:#17151f}.education header{border-color:#c8c1ba;color:#625d6b}.education-grid{display:grid;grid-template-columns:repeat(2,1fr);border-left:1px solid #c8c1ba}.education-card{min-height:300px;padding:28px;border-right:1px solid #c8c1ba;border-bottom:1px solid #c8c1ba;display:flex;flex-direction:column;transition:.25s}.education-card:hover{background:#eee7dd;transform:translateY(-4px)}.education-card img{width:82px;height:82px;object-fit:contain;border-radius:50%;background:#17151f;padding:4px;box-shadow:5px 5px 0 #5b5be7}.education-card small{margin-top:30px;font:10px var(--mono);color:#5b5be7;letter-spacing:.06em}.education-card h2{font-size:clamp(1.7rem,3vw,3rem);line-height:.98;letter-spacing:-.06em;margin:14px 0 10px}.education-card p{margin:0;font:12px/1.5 var(--mono);color:#625d6b}@media(max-width:800px){.education-grid{grid-template-columns:1fr}.education-card{min-height:260px;padding:22px}}`}</style><header><span>03</span><p>EDUCATION / FOUNDATIONS</p><small>2020 — 2026</small></header><div className="education-grid">{education.map((item)=><motion.article className="education-card" key={item.school} initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} whileHover={reduce?undefined:{y:-4}} viewport={{once:true}}><img src={item.logo} alt={item.alt}/><small>{item.period}</small><h2>{item.degree}</h2><p>{item.school}</p></motion.article>)}</div></section>
-  <section className="projects section" id="projects"><header><span>03</span><p>SELECTED CASE STUDIES</p><small>IDEA → BUILT</small></header><div className="project-grid">{projects.map((project,i)=><motion.article className="case" key={project.id} initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true}} whileHover={reduce?undefined:{y:-7}}><div className={`case-visual ${project.visual}`}><span>{project.id}</span><div className="mockup"><i/><i/><i/></div></div><div className="case-type">{project.type}<b>↗</b></div><h2>{project.name}</h2><p><strong>Problem</strong>{project.problem}</p><p>{project.description}</p><footer><span>{project.tech}</span><b>{project.result}</b></footer></motion.article>)}</div></section>
-  <section className="achievements section" id="achievements"><header><span>04</span><p>RECOGNITION & MILESTONES</p><small>BUILDING MOMENTUM</small></header><div className="achieve-grid">{achievements.map((item,i)=><motion.article key={item} initial={{rotate:-4,opacity:0}} whileInView={{rotate:i%2?2:-2,opacity:1}} whileHover={{rotate:0,y:-7}} viewport={{once:true}}><span>0{i+1}</span><h2>{item}</h2><p>{i===0?"Awarded for an AI-powered crowd monitoring system.":i===1?"Inclusive video-call intercom concept for the Deaf community.":"A marker of continuous hands-on learning and contribution."}</p></motion.article>)}</div></section>
-  <section className="profile" id="profile"><div className="profile-stamp"><strong style={{display:"block",lineHeight:.8}}>LKB</strong><span style={{display:"block",marginTop:14,fontSize:11,lineHeight:1}}>2026</span></div><div><p className="eyebrow">05 / PROFILE</p><h2>A career built by <em>making</em>, testing, and asking better questions.</h2><p className="profile-copy">I began with a curiosity for how software can solve practical problems. That led me through design systems, full-stack builds, computer vision experiments, and collaborative robotics work. I’m motivated by the gap between a complex idea and an experience that feels natural.</p><div className="growth"><span>2020<br/><b>Computer engineering</b></span><span>2022<br/><b>ML foundations</b></span><span>2024<br/><b>Design & client work</b></span><span>2025+<br/><b>Software engineering</b></span></div></div></section>
-  <section className="contact" id="contact"><div><p className="eyebrow">06 / OPEN CHANNEL</p><h2>Let’s make something<br/><em>useful.</em></h2><p>Have a project, product, or idea that deserves care? I’d like to hear about it.</p><div className="contact-links"><a style={{display:"inline-flex",alignItems:"center",gap:6}} href="mailto:lohithkrishnabhagavan95@gmail.com"><MdEmail/>Email ↗</a><a style={{display:"inline-flex",alignItems:"center",gap:6}} href="tel:+917997143693"><MdPhone/>+91 7997143693</a><a style={{display:"inline-flex",alignItems:"center",gap:6}} href="https://www.linkedin.com/in/lohtith" target="_blank" rel="noreferrer"><FaLinkedin/>LinkedIn ↗</a><a style={{display:"inline-flex",alignItems:"center",gap:6}} href="https://github.com/lohtith" target="_blank" rel="noreferrer"><FaGithub/>GitHub ↗</a><a style={{display:"inline-flex",alignItems:"center",gap:6}} href="/Lohith_Krishna_Bhagavan_Resume.pdf" download>↓ Download résumé</a></div></div><form action="mailto:lohithkrishnabhagavan95@gmail.com" method="post" encType="text/plain"><label>Name<input name="name" required placeholder="Your name"/></label><label>Email<input name="email" type="email" required placeholder="you@company.com"/></label><label>Message<textarea name="message" required placeholder="Tell me a little about the project."/></label><button className="button primary" type="submit">Send message ↗</button></form></section>
-  <footer className="footer"><span>© 2026 DAMMU LOHITH KRISHNA BHAGAVAN</span><div><a href="#home">Home</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></footer>
- </main>
+export default function Home() {
+  return (
+    <>
+      <a className="skip" href="#projects">Skip to projects</a>
+      <header className="nav wrap" id="home">
+        <a className="brand" href="#home" aria-label="LKB, home">LKB</a>
+        <nav aria-label="Main">
+          <a href="#projects">Projects</a>
+          <a className="wide" href="#experience">Experience</a>
+          <a className="wide" href="#profile">Profile</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <ThemeToggle />
+      </header>
+
+      <main>
+        <section className="hero wrap">
+          <h1>Lohith Krishna Bhagavan</h1>
+          <div className="hero-row">
+            <div className="hero-copy">
+              <p>Software engineer and UI/UX designer. I design and build websites, learning platforms and desktop tools.</p>
+              <div className="actions">
+                <a className="button primary" href="#projects">View projects</a>
+                <a className="button" href={contact.resume} download>Download résumé</a>
+              </div>
+            </div>
+            <Image className="shot" src={lmsStudent} priority sizes="(max-width: 800px) 92vw, 62vw" alt="Student dashboard of the AKCCEL learning platform, showing due work, progress and the next live session" />
+          </div>
+        </section>
+
+        <section className="wrap section" id="projects">
+          <h2>Client projects</h2>
+          <article className="lead">
+            <div className="lead-art">
+              <Image className="shot" src={akccel} sizes="(max-width: 800px) 92vw, 70vw" alt="AKCCEL homepage with the headline The world is changing faster than the way most of us are being prepared for it" />
+              <Image className="shot over" src={lmsAdmin} sizes="(max-width: 800px) 70vw, 42vw" alt="AKCCEL admin overview with enrolment, attendance and weekly completion, filled with demo data" />
+            </div>
+            <div className="lead-copy">
+              <h3>AKCCEL</h3>
+              <div>
+                <p>A public website and a learning management system for an engineering education company. Students follow live sessions, assignments and a capstone. Mentors review work. Admins run cohorts, payments and campaigns.</p>
+                <p className="meta">Design and development. Next.js, React, TypeScript, Tailwind</p>
+                <a className="link" href="https://akccel.com" {...external}>Visit akccel.com</a>
+              </div>
+            </div>
+          </article>
+
+          <div className="clients">
+            {clients.map((c) => (
+              <article key={c.name}>
+                {c.image
+                  ? <Image className="shot" src={c.image} sizes="(max-width: 800px) 92vw, 55vw" alt={c.alt!} />
+                  : <div className="nameplate" aria-hidden="true">{c.name}</div>}
+                <h3>{c.name}</h3>
+                <p>{c.text}</p>
+                <p className="meta">{c.role}</p>
+                {c.live ? <a className="link" href={`https://${c.domain}`} {...external}>Visit {c.domain}</a> : <p className="domain">{c.domain}</p>}
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="wrap section" id="github">
+          <h2>From my GitHub</h2>
+          <div className="tools">
+            {tools.map((t, i) => (
+              <article key={t.name}>
+                <Image src={toolArt[i]} sizes="220px" alt={i ? "LKB Orbit radial menu with file formats around the cursor" : "Albatross app icon"} />
+                <div>
+                  <h3>{t.name}</h3>
+                  <p>{t.text}</p>
+                  <p className="meta">{t.tech}</p>
+                  <a className="link" href={t.href} {...external}>View {t.name} code</a>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="sites">
+            {sites.map((s) => (
+              <a key={s.name} href={s.href} {...external}>
+                <Image className="shot" src={s.image} sizes="(max-width: 800px) 92vw, 46vw" alt={s.alt} />
+                <h3>{s.name}</h3>
+                <p>{s.text}</p>
+              </a>
+            ))}
+          </div>
+          <ul className="smaller">
+            {smaller.map((s) => (
+              <li key={s.name}><strong>{s.name}</strong><span>{s.text}</span><a className="link" href={s.href} aria-label={`${s.action}: ${s.name}`} {...external}>{s.action}</a></li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="wrap section" id="research">
+          <h2>AI and robotics</h2>
+          {research.map((r) => (
+            <article className="result" key={r.name}>
+              <p className="figure"><strong>{r.result}</strong>{r.label}</p>
+              <div><h3>{r.name}</h3><p>{r.text}</p><p className="meta">{r.tech}</p></div>
+            </article>
+          ))}
+        </section>
+
+        <section className="wrap section" id="experience">
+          <h2>Experience</h2>
+          <ol className="jobs">
+            {experience.map((e) => (
+              <li key={e.role}><p className="meta">{e.period}</p><h3>{e.role}</h3><p className="company">{e.company}</p><p>{e.text}</p></li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="wrap section profile" id="profile">
+          <h2>I like the gap between a complex idea and something that feels natural to use.</h2>
+          <p>I started out curious about how software solves practical problems. That led me through design systems, full-stack builds, computer vision experiments and robotics teams.</p>
+          <div className="facts">
+            <div id="skills">
+              <h3>Skills</h3>
+              <dl>{skills.map(([group, items]) => <div key={group}><dt>{group}</dt><dd>{items}</dd></div>)}</dl>
+            </div>
+            <div>
+              <h3 id="education">Education</h3>
+              <ul className="schools">
+                <li><Image src="/gitam-logo.png" width={56} height={56} alt="" /><div><strong>B.Tech, Computer Science Engineering</strong><p>GITAM Deemed to be University, 2023 to 2026</p></div></li>
+                <li><Image src="/sanketika-logo.png" width={56} height={56} alt="" /><div><strong>Diploma, Computer Engineering</strong><p>Sanketika Polytechnic College, 2020 to 2023</p></div></li>
+              </ul>
+              <h3 id="achievements">Achievements</h3>
+              <ul className="wins">{achievements.map((a) => <li key={a.name}><strong>{a.name}</strong>{a.text && <p>{a.text}</p>}</li>)}</ul>
+            </div>
+          </div>
+        </section>
+
+        <section className="wrap section contact" id="contact">
+          <div>
+            <h2>Have a project in mind?</h2>
+            <a className="mail" href={`mailto:${contact.email}`}>{contact.email}</a>
+            <p className="ways">
+              <a className="link" href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a>
+              <a className="link" href={contact.linkedin} {...external}>LinkedIn</a>
+              <a className="link" href={contact.github} {...external}>GitHub</a>
+            </p>
+          </div>
+          <form action={`mailto:${contact.email}`} method="post" encType="text/plain">
+            <label>Name<input name="name" autoComplete="name" required /></label>
+            <label>Email<input name="email" type="email" autoComplete="email" required /></label>
+            <label>Message<textarea name="message" rows={4} required /></label>
+            <button className="button primary" type="submit">Send message</button>
+            <small>Opens your email app with the message filled in.</small>
+          </form>
+        </section>
+      </main>
+      <footer className="wrap footer"><span>© 2026 Dammu Lohith Krishna Bhagavan</span><a href="#home">Back to top</a></footer>
+    </>
+  );
 }
