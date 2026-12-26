@@ -7,9 +7,11 @@ import albatross from "@/public/work/albatross.webp";
 import brat from "@/public/work/brat.webp";
 import orbit from "@/public/work/orbit.webp";
 import biryani from "@/public/work/box-of-biryani.webp";
+import policypal from "@/public/work/policypal.webp";
 import qrDashboard from "@/public/work/qr-dashboard.webp";
 import qrKitchen from "@/public/work/qr-kitchen.webp";
 import qrMenu from "@/public/work/qr-menu.webp";
+import rakhi from "@/public/work/rakhi-racing.webp";
 
 export const contact = {
   email: "lohithkrishnabhagavan95@gmail.com",
@@ -61,6 +63,14 @@ export const projects: Project[] = [
     shots: [{ src: acceluav, alt: "AccelUAV homepage with an aircraft over mountains and the headline Defence at machine speed" }],
   },
   {
+    name: "PolicyPal",
+    text: "Ask a question about an insurance policy and get an answer with the exact clause highlighted. The AI agent checks its own work: if the passages it finds don't fit, it rewrites the question and tries again.",
+    meta: "AI agent and web app. Python, LangGraph, LangChain, Chroma, FastAPI",
+    url: "https://github.com/lohithkrishnabhagavan95-png/policypal",
+    bg: "#ffe45c", ink: "#191b38", layout: "single",
+    shots: [{ src: policypal, alt: "PolicyPal answering Is flood damage covered, with the steps it took and the policy clause highlighted in yellow" }],
+  },
+  {
     name: "Restaurant QR Ordering",
     text: "Guests scan the QR on their table, order from their phone, call a waiter and pay by UPI or card. The kitchen gets each order on screen, and the owner sees every table on one page.",
     meta: "Rebuilt from a public n8n template. Google Sheets, WhatsApp, Razorpay",
@@ -71,6 +81,14 @@ export const projects: Project[] = [
       { src: qrKitchen, alt: "Kitchen screen listing incoming orders by table" },
       { src: qrMenu, alt: "Phone menu for table 7 with dish photos, prices and allergy tags" },
     ],
+  },
+  {
+    name: "Rakhi Racing",
+    text: "An online shop for die-cast cars finished with a rakhi thread, made for Raksha Bandhan and now live as Rakhi Wheels. Shoppers search and filter the collection, then build a cart.",
+    meta: "Team project with Pavan Lanka. Next.js, TypeScript, Tailwind",
+    url: "https://rakhi-wheels.vercel.app",
+    bg: "#0f4a35", ink: "#fbf3df", layout: "single",
+    shots: [{ src: rakhi, alt: "Rakhi Wheels homepage with a die-cast racing car, a rakhi thread and the headline Racing gifts for Raksha Bandhan" }],
   },
   {
     name: "Abhaya Infra",
