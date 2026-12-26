@@ -3,7 +3,7 @@ import Image from "next/image";
 import acceluav from "@/public/work/acceluav.webp";
 import lmsStudent from "@/public/work/akccel-lms-student.webp";
 import biryani from "@/public/work/box-of-biryani.webp";
-import { achievements, contact, experience, projects, research, skills } from "./content";
+import { achievements, apps, contact, experience, projects, research, skills } from "./content";
 import { ThemeToggle } from "./theme-toggle";
 
 const external = { target: "_blank", rel: "noreferrer" };
@@ -60,6 +60,23 @@ export default function Home() {
                 </div>
                 <div className={`art ${p.layout}`}>
                   {p.shots.map((s) => <Image key={s.alt} src={s.src} sizes="(max-width: 800px) 90vw, 58vw" alt={s.alt} />)}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="wrap section" id="apps">
+          <h2>Apps</h2>
+          <div className="apps">
+            {apps.map((a) => (
+              <article key={a.name}>
+                <Image src={a.image} sizes="(max-width: 800px) 45vw, 380px" alt={a.alt} />
+                <div>
+                  <h3>{a.name}</h3>
+                  <p>{a.text}</p>
+                  <p className="meta">{a.meta}</p>
+                  <a className="link" href={a.href} {...external}>{a.action}</a>
                 </div>
               </article>
             ))}

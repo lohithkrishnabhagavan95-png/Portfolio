@@ -3,6 +3,9 @@ import abhaya from "@/public/work/abhaya.webp";
 import acceluav from "@/public/work/acceluav.webp";
 import akccel from "@/public/work/akccel.webp";
 import lmsAdmin from "@/public/work/akccel-lms-admin.webp";
+import albatross from "@/public/work/albatross.webp";
+import brat from "@/public/work/brat.webp";
+import orbit from "@/public/work/orbit.webp";
 import biryani from "@/public/work/box-of-biryani.webp";
 import qrDashboard from "@/public/work/qr-dashboard.webp";
 import qrKitchen from "@/public/work/qr-kitchen.webp";
@@ -75,6 +78,30 @@ export const projects: Project[] = [
     url: "https://abhaya-village-within-the-city.vercel.app",
     bg: "#d5e6d6", ink: "#143321", layout: "single",
     shots: [{ src: abhaya, alt: "Abhaya homepage with the headline A village within the city" }],
+  },
+];
+
+export const apps = [
+  {
+    name: "LKB Orbit",
+    text: "Drag a file, hold Shift and drop it on a format. A radial menu converts images, PDFs and Office files offline, right at the cursor.",
+    meta: "Free Windows app. Python",
+    href: "https://github.com/lohithkrishnabhagavan95-png/LKB-Orbit/releases/latest", action: "Download LKB Orbit",
+    image: orbit, alt: "LKB Orbit radial menu with file formats around the cursor",
+  },
+  {
+    name: "Albatross",
+    text: "An agent that lets any AI model operate a Windows PC. It reads the screen, picks the next step and carries it out, using Claude, ChatGPT, Gemini or a local model.",
+    meta: "Open source, early version. Python, Ollama, voice control",
+    href: "https://github.com/lohithkrishnabhagavan95-png/Albatross", action: "Get Albatross",
+    image: albatross, alt: "Albatross app icon, a white bird on blue",
+  },
+  {
+    name: "Brat",
+    text: "A text-art maker that runs in the browser. Pick your words and colours, then save an image or a video.",
+    meta: "Web app. React, TypeScript",
+    href: "https://brat-gamma.vercel.app", action: "Open Brat",
+    image: brat, alt: "Brat canvas with narrow black text on white",
   },
 ];
 
