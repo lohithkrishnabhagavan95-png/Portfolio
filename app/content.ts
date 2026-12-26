@@ -109,7 +109,7 @@ export const apps = [
 export const research = [
   { result: "<10 cm", label: "landing accuracy", name: "Precision Landing", text: "A drone that finds its landing marker and corrects itself on the way down. ArUco detection feeds a PID control loop, simulated in Gazebo before real flights.", tech: "OpenCV, ArUco, ROS, Gazebo" },
   { result: "3rd place", label: "AI Hackathon 2025", name: "Crowd Monitoring Drone", text: "Flags dangerous crowd density in real time, using two Raspberry Pis on board and a custom camera gimbal.", tech: "YOLO, Raspberry Pi, Pixhawk, Arduino" },
-  { result: "90%+", label: "validation accuracy", name: "Skin Disease Detection", text: "A CNN that classifies melanoma, eczema, psoriasis, ringworm, acne and more from a photo, inside a clear web interface.", tech: "TensorFlow, Keras, Flask, Figma" },
+  { result: "5 types", label: "of skin lesion", name: "Skin Disease Detection", text: "DermAI suggests a lesion type from a photo, including melanoma, and saves each result to a profile. A doctor view handles patient lookup and PDF reports.", tech: "React, Node.js, MongoDB, TensorFlow.js, Teachable Machine", href: "https://github.com/lohithkrishnabhagavan95-png/DermAI" },
 ];
 
 export const experience = [
