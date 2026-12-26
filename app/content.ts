@@ -10,6 +10,7 @@ import biryani from "@/public/work/box-of-biryani.webp";
 import qrDashboard from "@/public/work/qr-dashboard.webp";
 import qrKitchen from "@/public/work/qr-kitchen.webp";
 import qrMenu from "@/public/work/qr-menu.webp";
+import rakhi from "@/public/work/rakhi-racing.webp";
 
 export const contact = {
   email: "lohithkrishnabhagavan95@gmail.com",
@@ -71,6 +72,14 @@ export const projects: Project[] = [
       { src: qrKitchen, alt: "Kitchen screen listing incoming orders by table" },
       { src: qrMenu, alt: "Phone menu for table 7 with dish photos, prices and allergy tags" },
     ],
+  },
+  {
+    name: "Rakhi Racing",
+    text: "An online shop for die-cast cars finished with a rakhi thread, made for Raksha Bandhan and now live as Rakhi Wheels. Shoppers search and filter the collection, then build a cart.",
+    meta: "Team project with Pavan Lanka. Next.js, TypeScript, Tailwind",
+    url: "https://rakhi-wheels.vercel.app",
+    bg: "#0f4a35", ink: "#fbf3df", layout: "single",
+    shots: [{ src: rakhi, alt: "Rakhi Wheels homepage with a die-cast racing car, a rakhi thread and the headline Racing gifts for Raksha Bandhan" }],
   },
   {
     name: "Abhaya Infra",
