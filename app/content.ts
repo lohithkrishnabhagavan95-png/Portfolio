@@ -25,7 +25,7 @@ type Project = {
   name: string;
   text: string;
   meta: string;
-  url?: string; // leave out while a project has no public site; the button is hidden
+  url?: string; // public site or GitHub repo; leave out and the button is hidden
   bg: string;
   ink: string;
   layout: "single" | "pair" | "trio";
@@ -64,6 +64,7 @@ export const projects: Project[] = [
     name: "Restaurant QR Ordering",
     text: "Guests scan the QR on their table, order from their phone, call a waiter and pay by UPI or card. The kitchen gets each order on screen, and the owner sees every table on one page.",
     meta: "Rebuilt from a public n8n template. Google Sheets, WhatsApp, Razorpay",
+    url: "https://github.com/lohithkrishnabhagavan95-png/restaurant-qr-ordering",
     bg: "#1d37c9", ink: "#f4f6ff", layout: "trio",
     shots: [
       { src: qrDashboard, alt: "Owner dashboard showing live tables, orders today and stock, with demo data" },

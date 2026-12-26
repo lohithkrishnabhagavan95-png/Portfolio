@@ -7,6 +7,7 @@ import { achievements, apps, contact, experience, projects, research, skills } f
 import { ThemeToggle } from "./theme-toggle";
 
 const external = { target: "_blank", rel: "noreferrer" };
+const isRepo = (url: string) => url.startsWith("https://github.com/");
 
 // WhatsApp glyph from Simple Icons (CC0).
 const WhatsAppIcon = () => (
@@ -56,7 +57,7 @@ export default function Home() {
                   <h3>{p.name}</h3>
                   <p>{p.text}</p>
                   <p className="panel-meta">{p.meta}</p>
-                  {p.url && <a className="button visit" style={{ background: p.ink, color: p.bg }} href={p.url} aria-label={`Visit the ${p.name} website`} {...external}>Visit website</a>}
+                  {p.url && <a className="button visit" style={{ background: p.ink, color: p.bg }} href={p.url} aria-label={isRepo(p.url) ? `View the ${p.name} code on GitHub` : `Visit the ${p.name} website`} {...external}>{isRepo(p.url) ? "View on GitHub" : "Visit website"}</a>}
                 </div>
                 <div className={`art ${p.layout}`}>
                   {p.shots.map((s) => <Image key={s.alt} src={s.src} sizes="(max-width: 800px) 90vw, 58vw" alt={s.alt} />)}
