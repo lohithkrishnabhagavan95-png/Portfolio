@@ -7,6 +7,7 @@ import albatross from "@/public/work/albatross.webp";
 import brat from "@/public/work/brat.webp";
 import orbit from "@/public/work/orbit.webp";
 import biryani from "@/public/work/box-of-biryani.webp";
+import policypal from "@/public/work/policypal.webp";
 import qrDashboard from "@/public/work/qr-dashboard.webp";
 import qrKitchen from "@/public/work/qr-kitchen.webp";
 import qrMenu from "@/public/work/qr-menu.webp";
@@ -60,6 +61,14 @@ export const projects: Project[] = [
     url: "https://acceluav.in",
     bg: "#1c2126", ink: "#eff2f3", layout: "single",
     shots: [{ src: acceluav, alt: "AccelUAV homepage with an aircraft over mountains and the headline Defence at machine speed" }],
+  },
+  {
+    name: "PolicyPal",
+    text: "Ask a question about an insurance policy and get an answer with the exact clause highlighted. The AI agent checks its own work: if the passages it finds don't fit, it rewrites the question and tries again.",
+    meta: "AI agent and web app. Python, LangGraph, LangChain, Chroma, FastAPI",
+    url: "https://github.com/lohithkrishnabhagavan95-png/policypal",
+    bg: "#ffe45c", ink: "#191b38", layout: "single",
+    shots: [{ src: policypal, alt: "PolicyPal answering Is flood damage covered, with the steps it took and the policy clause highlighted in yellow" }],
   },
   {
     name: "Restaurant QR Ordering",
