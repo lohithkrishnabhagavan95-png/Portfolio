@@ -5,9 +5,10 @@ import test from "node:test";
 
 const html = readFileSync(new URL("../.next/server/app/index.html", import.meta.url), "utf8");
 
-test("client and GitHub projects are on the page with their links", () => {
-  for (const text of ["AKCCEL", "AccelUAV", "Box of Biryani", "acceluav.com", "boxofbiryani.com", "Albatross", "LKB Orbit"]) assert.ok(html.includes(text), text);
-  for (const href of ["https://akccel.com", "https://github.com/lohithkrishnabhagavan95-png"]) assert.ok(html.includes(`href="${href}"`), href);
+test("projects and contact links are on the page", () => {
+  for (const text of ["AKCCEL", "Box of Biryani", "AccelUAV", "Restaurant QR Ordering", "Abhaya Infra"]) assert.ok(html.includes(text), text);
+  for (const href of ["https://akccel.com", "https://boxofbiryani.in", "https://acceluav.in", "https://wa.me/917997143693"]) assert.ok(html.includes(`href="${href}`), href);
+  assert.ok(!html.includes("Nexora"));
 });
 
 test("in-page links and the resume resolve", () => {

@@ -3,7 +3,7 @@ import { Archivo } from "next/font/google";
 import "./globals.css";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
-const description = "Portfolio of Lohith Krishna Bhagavan, a software engineer and UI/UX designer building websites, learning platforms and desktop tools.";
+const description = "Portfolio of Lohith Krishna Bhagavan, a software engineer and UI/UX designer building websites, learning platforms and ordering systems.";
 
 export const metadata: Metadata = {
   title: "Lohith Krishna Bhagavan | Software Engineer and UI/UX Designer",
