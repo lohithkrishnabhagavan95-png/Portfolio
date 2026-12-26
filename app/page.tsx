@@ -89,7 +89,7 @@ export default function Home() {
           {research.map((r) => (
             <article className="result" key={r.name}>
               <p className="figure"><strong>{r.result}</strong>{r.label}</p>
-              <div><h3>{r.name}</h3><p>{r.text}</p><p className="meta">{r.tech}</p></div>
+              <div><h3>{r.name}</h3><p>{r.text}</p><p className="meta">{r.tech}</p>{r.href && <a className="link" href={r.href} {...external}>View on GitHub</a>}</div>
             </article>
           ))}
         </section>
