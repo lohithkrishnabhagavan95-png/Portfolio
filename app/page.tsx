@@ -34,7 +34,7 @@ export default function Home() {
           <h1><span>Lohith Krishna</span> <span>Bhagavan</span></h1>
           <div className="hero-row">
             <div className="hero-copy">
-              <p>Software engineer and UI/UX designer. I design and build websites, learning platforms and ordering systems.</p>
+              <p>Software engineer, agentic AI and DevOps. I build AI agents, websites, learning platforms and ordering systems.</p>
               <div className="actions">
                 <a className="button primary" href="#projects">View projects</a>
                 <a className="button" href={contact.resume} download>Download résumé</a>
