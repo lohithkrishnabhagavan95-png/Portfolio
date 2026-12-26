@@ -3,10 +3,10 @@ import { Archivo } from "next/font/google";
 import "./globals.css";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
-const description = "Portfolio of Lohith Krishna Bhagavan, a software engineer and UI/UX designer building websites, learning platforms and ordering systems.";
+const description = "Portfolio of Lohith Krishna Bhagavan, a software engineer working in agentic AI and DevOps. AI agents, websites, learning platforms and ordering systems.";
 
 export const metadata: Metadata = {
-  title: "Lohith Krishna Bhagavan | Software Engineer and UI/UX Designer",
+  title: "Lohith Krishna Bhagavan | Software Engineer, Agentic AI and DevOps",
   description,
   icons: "/favicon.svg",
   openGraph: { title: "Lohith Krishna Bhagavan", description, images: ["/og.png"] },
