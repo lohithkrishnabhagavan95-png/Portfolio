@@ -7,7 +7,7 @@ const html = readFileSync(new URL("../.next/server/app/index.html", import.meta.
 
 test("projects and contact links are on the page", () => {
   for (const text of ["AKCCEL", "Box of Biryani", "AccelUAV", "Restaurant QR Ordering", "Abhaya Infra", "LKB Orbit", "Albatross", "Brat"]) assert.ok(html.includes(text), text);
-  for (const href of ["https://akccel.com", "https://boxofbiryani.in", "https://acceluav.in", "https://wa.me/917997143693"]) assert.ok(html.includes(`href="${href}`), href);
+  for (const href of ["https://akccel.com", "https://boxofbiryani.in", "https://github.com/lohithkrishnabhagavan95-png/DermAI", "https://acceluav.in", "https://wa.me/917997143693"]) assert.ok(html.includes(`href="${href}`), href);
   assert.ok(!html.includes("Nexora"));
 });
 
